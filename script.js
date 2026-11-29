@@ -2,7 +2,7 @@
 const title = document.getElementById('title');
 const capture = document.getElementById('capture');
 const linesEl = document.getElementById('lines');
-const status = document.getElementById('status');
+const status_ = document.getElementById('status');
 const startBtn = document.getElementById('startBtn');
 const stopBtn = document.getElementById('stopBtn');
 const durationInput = document.getElementById('duration');
@@ -40,22 +40,22 @@ function startSession(){
   capture.focus();
   const minutes = Math.max(1, parseInt(durationInput.value,10)||15);
   endTime = Date.now() + minutes*60000;
-  status.textContent = `Running — ${minutes} min`; 
+  status_.textContent = `Running — ${minutes} min`; 
   timer = setInterval(()=>{
     const rem = Math.max(0, Math.floor((endTime - Date.now())/1000));
     const m = Math.floor(rem/60), s = rem%60;
-    status.textContent = `Running — ${m}:${String(s).padStart(2,'0')}`;
+    status_.textContent = `Running — ${m}:${String(s).padStart(2,'0')}`;
     if(Date.now()>=endTime){stopSession(true);}
   }, 250);
   renderLines();
 }
 
-function stopSession(autosave=false){
+function stopSession(autosave=true){
   running=false;
   startBtn.style.display='inline-block';
   stopBtn.style.display='none';
   clearInterval(timer);
-  status.textContent = 'Stopped';
+  status_.textContent = 'Stopped';
   // commit currentLine
   bufferBefore += currentLine;
   if(!bufferBefore.endsWith('\n')) bufferBefore+='\n';

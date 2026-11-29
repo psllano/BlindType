@@ -3,33 +3,37 @@
 <head>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="BlindType">
+  <meta name="apple-mobile-web-app-title" content="Blinds">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Blinds</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
     <header>
+      <h1>Blinds</h1>
       <div class="status" id="status">Not started</div>
-      <div class="controls">
-        <div class="small">Title</div>
-        <textarea id="title"></textarea>
 
-        <div class="small">Unlock date</div>
-        <input id="unlockDate" type="date" style="width:84px"/>
+      <input type="checkbox" id="controls-toggle" class="controls-checkbox">
+      <label for="controls-toggle" class="controls-btn">☰ Controls</label>
+      <ul class="controls">
 
-        <div class="small">Visible lines</div>
+        <li class="controls-item"><label>Title</label>
+        <textarea id="title"></textarea></li>
+
+        <li class="controls-item"><label>Unlock date</label>
+        <input id="unlockDate" type="date" style="width:84px"/></li>
+
+        <li class="controls-item"><label>Visible lines</label>
         <select id="visibleLines" style="width:84px">
           <option>3</option>
           <option selected>5</option>
           <option>7</option>
           <option>9</option>
-        </select>
+        </select></li>
 
-        <div class="small">Duration (min)</div>
-        <input id="duration" type="number" min="1" value="15" style="width:76px" />
+        <li class="controls-item"><label>Duration (min)</label>
+        <input id="duration" type="number" min="1" value="15" style="width:76px" /></li>
 
         <button id="startBtn" class="btn">Start</button>
         <button id="stopBtn" class="btn ghost" style="display:none">Stop</button>
@@ -43,14 +47,14 @@
         multiple
         style="display:none"
       />
-      </div>
+      </ul>
     </header>
-    <div class="stage">
+    <main class="stage">
       <div class="page" id="page">
         <div class="lines" id="lines"></div>
       </div>
       <textarea id="capture" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
-    </div>
+    </main>
 <script src="script.js"></script>
 </body>
 </html>

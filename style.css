@@ -10,7 +10,10 @@ html,body{
     margin:0;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
     background:var(--bg);
-    color:var(--text)
+    color:var(--text);
+    height:100vh;
+    display:flex;
+    flex-direction:column
 }
 
 .app{
@@ -20,9 +23,10 @@ html,body{
 }
 
 header{
-    padding:12px 18px;
+    padding:5px 18px;
     border-bottom:1px solid rgba(255,255,255,0.03);
-    display:flex;
+    display:grid;
+    grid-template-columns:60px 150px 1fr;
     gap:12px;
     align-items:center;
     background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)
@@ -34,11 +38,48 @@ header h1{
     font-weight:600
 }
 
-.controls{
-    margin-left:auto;
+.status{
+    margin-left:10px;
+    min-width:150px;
     display:flex;
     gap:8px;
-    align-items:center
+    align-items:center;
+    color:var(--muted);
+    font-size:13px
+}
+
+.controls{
+    margin-left:auto;
+    display:none;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    justify-content:center;
+    list-style: none;
+    grid-column: span 3;
+}
+
+.controls-item{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:5px;
+}
+
+.controls-btn {
+    display: flex;
+    cursor: pointer;
+    user-select: none;
+    justify-content:right;
+}
+
+.controls-checkbox {
+    display: none;
+}
+
+/* Mostrar lista cuando el checkbox está marcado */
+.controls-checkbox:checked ~ .controls {
+    display: flex;
 }
 
 .btn{
@@ -153,19 +194,10 @@ header h1{
 }
 
 
-.status{
-    display:flex;
-    gap:8px;
-    align-items:left;
-    color:var(--muted);
-    font-size:13px
-}
-
 label{
     display:block;
     font-size:13px;
     color:var(--muted);
-    margin-bottom:6px
 }
 
 input[type=number], input[type=date], select{
@@ -189,7 +221,7 @@ textarea#capture{
     opacity:0
 }
 
-footer{
+/* footer{
     padding:10px 18px;
     border-top:1px solid rgba(255,255,255,0.03);
     font-size:13px;
@@ -197,10 +229,23 @@ footer{
     display:flex;
     align-items:center;
     gap:8px
-}
+} */
 
 .read-view{
     white-space:pre-wrap;
     font-size:15px;
     line-height:1.5;
+}
+
+/* --- VISTA ESCRITORIO --- */
+@media (min-width: 910px) {
+
+    .controls-btn {
+        display: none;
+    }
+
+    .controls {
+        display: flex;
+        grid-column: 3;
+    }
 }
