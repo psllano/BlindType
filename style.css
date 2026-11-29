@@ -16,12 +16,6 @@ html,body{
     flex-direction:column
 }
 
-.app{
-    height:100vh;
-    display:flex;
-    flex-direction:column
-}
-
 header{
     padding:5px 18px;
     border-bottom:1px solid rgba(255,255,255,0.03);
@@ -106,7 +100,7 @@ header h1{
     height:100%;
     background:linear-gradient(180deg,#fbfcff 0%, #f7fafc 100%);
     border-radius:6px;
-    padding:80px;
+    padding:10px;
     box-sizing:border-box;
     color:#0b1220;
     position:relative;
@@ -247,5 +241,9 @@ textarea#capture{
     .controls {
         display: flex;
         grid-column: 3;
+    }
+
+    .page {
+        padding: 80px;
     }
 }
