@@ -9,9 +9,6 @@ const durationInput = document.getElementById('duration');
 const visibleLinesSelect = document.getElementById('visibleLines');
 const unlockDateInput = document.getElementById('unlockDate');
 const saveBtn = document.getElementById('saveBtn');
-const MAX_LINE_CHARS = 48
-// minimum characters in a committed line before we apply full justification
-const MIN_JUSTIFY_CHARS = 48;
 
 let running=false;
 let bufferBefore = ''; // committed text (all previous lines)
@@ -119,14 +116,21 @@ capture.addEventListener('keydown',(e)=>{
     }
   }
   // handle auto commits
-  if(e.key === ' ' && currentLine.length >= MAX_LINE_CHARS){
-    e.preventDefault();
-    bufferBefore += currentLine+ ' \n';
-    currentLine = '';
-    capture.value = '';
-    renderLines();
-  }
-  // Enter: commit current line and start a fresh one (we allow newline but do not require submit)
+    if(e.key === ' ' && detectEndOfLine()){
+      e.preventDefault();
+      let words = currentLine.split(' ');
+      let lastWord = words[words.length - 1];
+      console.log('Auto commit: lastWord=', lastWord);
+      console.log('Auto commit: currentLine(before)=', currentLine);
+      let lastIndex = currentLine.lastIndexOf(lastWord);
+      currentLine = currentLine.substring(0, lastIndex);
+      console.log('Auto commit: currentLine(after)=', currentLine);
+      bufferBefore += currentLine + ' \n';
+      currentLine = lastWord + ' ';
+      capture.value = lastWord + ' ';
+      renderLines();
+    }
+
   if(e.key === 'Enter'){
     e.preventDefault();
     bufferBefore += currentLine + '\n';
@@ -135,6 +139,22 @@ capture.addEventListener('keydown',(e)=>{
     renderLines();
   }
 });
+
+function detectEndOfLine() {
+  linesEl.lastChild.textContent = collapseWhiteSpace(linesEl.lastChild.textContent);
+  let range = document.createRange();
+
+	range.setStart( linesEl.lastChild, 0 );
+	range.setEnd( linesEl.lastChild, 1 );
+
+	if ( range.getClientRects().length > 1)
+      return true;
+  return false;
+}
+
+function collapseWhiteSpace( value ) {
+	return( value.trim().replace( /\s+/g, " " ) );
+}
 
 function renderLines(cursorPos = currentLine.length) {
   if(!running) return;
@@ -153,7 +173,7 @@ function renderLines(cursorPos = currentLine.length) {
     div.className = 'line';
     // mark committed lines (all except the current editing line)
     // only justify if the line is long enough and contains at least one space
-    if (idx !== tail.length - 1 && ln && ln.trim().length >= MIN_JUSTIFY_CHARS && ln.includes(' ')) {
+    if (idx !== tail.length - 1 && ln && ln.includes(' ')) {
       div.classList.add('committed');
     } else if (idx !== tail.length - 1) {
       div.classList.add('committedShort');
