@@ -9,6 +9,7 @@ const durationInput = document.getElementById('duration');
 const visibleLinesSelect = document.getElementById('visibleLines');
 const unlockDateInput = document.getElementById('unlockDate');
 const saveBtn = document.getElementById('saveBtn');
+const controlsToggle = document.getElementById('controls-toggle');
 
 let running=false;
 let bufferBefore = ''; // committed text (all previous lines)
@@ -33,6 +34,7 @@ function startSession(){
   running=true;
   startBtn.style.display='none';
   stopBtn.style.display='inline-block';
+  controlsToggle.checked=false;
   capture.value='';
   capture.focus();
   const minutes = Math.max(1, parseInt(durationInput.value,10)||15);
