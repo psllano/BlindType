@@ -1,6 +1,6 @@
 :root{
     --bg:#0f1724;
-    --panel:#0b1220;
+    --panel:#242c3b;
     --text:#e6eef8;
     --muted:#9fb0c8;
     --font-size-app:18px;
@@ -19,7 +19,6 @@ html,body{
 
 header{
     padding:5px 18px;
-    border-bottom:1px solid rgba(255,255,255,0.03);
     display:grid;
     grid-template-areas:
         "hero status buttons";
@@ -72,8 +71,8 @@ header h1{
 }
 
 .btn{
-    background:#0b1220;
-    border:1px solid rgba(255,255,255,0.04);
+    background:var(--panel);
+    border:1px solid rgba(255, 255, 255, 0.278);
     padding:8px 10px;
     border-radius:8px;
     color:var(--text);
@@ -126,7 +125,8 @@ header h1{
     display:flex;
     justify-content:center;
     align-items:center;
-    gap:24px
+    gap:24px;
+    border-top:1px solid rgba(255, 255, 255, 0.278);
 }
 
 .page{
