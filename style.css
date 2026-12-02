@@ -45,7 +45,6 @@ header h1{
     gap:8px;
     align-items:center;
     color:var(--muted);
-    font-size:13px
 }
 
 .buttons{
@@ -60,7 +59,7 @@ header h1{
 
 .controls-btn {
     display: flex;
-    margin-left:10px;
+    margin-left:5px;
     cursor: pointer;
     user-select: none;
     justify-content:right;
@@ -79,7 +78,7 @@ header h1{
     border-radius:8px;
     color:var(--text);
     cursor:pointer;
-    font-size:13px
+    font-size:16px;
 }
 
 .btn.ghost{background:transparent}
@@ -224,7 +223,6 @@ header h1{
 
 label{
     display:block;
-    font-size:13px;
     color:var(--muted);
 }
 
@@ -237,32 +235,12 @@ input[type=number], input[type=date], select{
     color:var(--text)
 }
 
-.small{font-size:13px;
-    color:var(--muted)
-}
-
 /* hidden textarea used for capturing typing */
 textarea#capture{
     position:absolute;
     left:-9999px;
     top:-9999px;
     opacity:0
-}
-
-/* footer{
-    padding:10px 18px;
-    border-top:1px solid rgba(255,255,255,0.03);
-    font-size:13px;
-    color:var(--muted);
-    display:flex;
-    align-items:center;
-    gap:8px
-} */
-
-.read-view{
-    white-space:pre-wrap;
-    font-size:15px;
-    line-height:1.5;
 }
 
 /* --- VISTA ESCRITORIO --- */
