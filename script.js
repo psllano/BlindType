@@ -69,14 +69,14 @@ function startSession(){
   capture.focus();
   const minutes = Math.max(1, parseInt(durationInput.value,10)||15);
   endTime = Date.now() + minutes*60000;
-  status_.textContent = `Running — ${minutes} min`; 
+  status_.textContent = `Running ${minutes}:00`; 
   timer = setInterval(()=>{
     const rem = Math.max(0, Math.floor((endTime - Date.now())/1000));
     const m = Math.floor(rem/60), s = rem%60;
     const passed = minutes*60 - rem;
     const passedM = Math.floor(passed/60), passedS = passed%60;
     timeSess = `${passedM}:${String(passedS).padStart(2,'0')}`;
-    status_.textContent = `Running — ${m}:${String(s).padStart(2,'0')}`;
+    status_.textContent = `Running ${m}:${String(s).padStart(2,'0')}`;
     if(Date.now()>=endTime){stopSession(true);}
   }, 250);
   renderLines();

@@ -23,7 +23,7 @@ header{
     display:grid;
     grid-template-areas:
         "hero status buttons";
-    grid-template-columns:60px 150px 1fr;
+    grid-template-columns:70px 120px 1fr;
     /* grid-template-rows: auto auto auto; */
     gap:1px;
     align-items:center;
@@ -32,7 +32,7 @@ header{
 
 header h1{
     grid-area:hero;
-    font-size:16px;
+    font-size:var(--font-size-app);
     margin:0;
     font-weight:600
 }
@@ -64,7 +64,7 @@ header h1{
     cursor: pointer;
     user-select: none;
     justify-content:right;
-    font-size:18px;
+    font-size:var(--font-size-app);
     color:var(--text);
 }
 
@@ -87,7 +87,7 @@ header h1{
 .controls{
     display:none;
     flex-wrap:wrap;
-    gap:5px;
+    gap:15px;
     align-items:center;
     justify-content:center;
     padding-inline-start: 5px;
