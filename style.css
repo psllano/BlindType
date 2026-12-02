@@ -60,9 +60,12 @@ header h1{
 
 .controls-btn {
     display: flex;
+    margin-left:10px;
     cursor: pointer;
     user-select: none;
     justify-content:right;
+    font-size:18px;
+    color:var(--text);
 }
 
 .controls-checkbox {
@@ -75,7 +78,8 @@ header h1{
     padding:8px 10px;
     border-radius:8px;
     color:var(--text);
-    cursor:pointer
+    cursor:pointer;
+    font-size:13px
 }
 
 .btn.ghost{background:transparent}

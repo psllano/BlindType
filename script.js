@@ -261,9 +261,11 @@ function saveLockedFile(){
       .replace(/[^a-z0-9]+/g, '_')
       .replace(/^_|_$/g, '') || 'untitled';
     const markdown = `---
-Title: ${payload.title}
 Created: ${payload.created}
 Duration: ${payload.duration}
+Abstract: ${payload.title}
+Tags:
+Idea:
 ---
 ${payload.content}`;
 
