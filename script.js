@@ -8,18 +8,46 @@ const stopBtn = document.getElementById('stopBtn');
 const durationInput = document.getElementById('duration');
 const visibleLinesSelect = document.getElementById('visibleLines');
 const unlockDateInput = document.getElementById('unlockDate');
-const saveBtn = document.getElementById('saveBtn');
+const saveLockBtn = document.getElementById('saveLockBtn');
 const controlsToggle = document.getElementById('controls-toggle');
+const dateLockInput = document.getElementById('dateLock');
+const locker = document.getElementById('locker');
+const ctoggle = document.getElementById('controls-toggle');
+const controls = document.getElementById('controls');
 
 let running=false;
 let bufferBefore = ''; // committed text (all previous lines)
 let currentLine = '';
 let timer = null;
 let endTime=null;
+let timeSess='';
 let visibleLines = parseInt(visibleLinesSelect.value,10);
+let unlockDate = false;
 
 // used to avoid double-rendering when input + keyup both fire
 let skipNextKeyupRender = false;
+
+dateLockInput.addEventListener('change',()=>{
+  if(dateLockInput.checked){
+    locker.style.display='flex';
+    unlockDate = true;
+  } else {
+    locker.style.display='none';
+    unlockDate = false;
+  }
+});
+
+ctoggle.addEventListener('change',()=>{
+  if(ctoggle.checked){
+    controls.style.display='flex';
+    if (unlockDate) {
+      locker.style.display='flex';
+    }
+  } else {
+    controls.style.display='none';
+    locker.style.display='none';
+  }
+});
 
 visibleLinesSelect.addEventListener('change',()=>{visibleLines=parseInt(visibleLinesSelect.value,10); renderLines();});
 
@@ -35,6 +63,8 @@ function startSession(){
   startBtn.style.display='none';
   stopBtn.style.display='inline-block';
   controlsToggle.checked=false;
+  controls.style.display='none';
+  locker.style.display='none';
   capture.value='';
   capture.focus();
   const minutes = Math.max(1, parseInt(durationInput.value,10)||15);
@@ -43,6 +73,9 @@ function startSession(){
   timer = setInterval(()=>{
     const rem = Math.max(0, Math.floor((endTime - Date.now())/1000));
     const m = Math.floor(rem/60), s = rem%60;
+    const passed = minutes*60 - rem;
+    const passedM = Math.floor(passed/60), passedS = passed%60;
+    timeSess = `${passedM}:${String(passedS).padStart(2,'0')}`;
     status_.textContent = `Running — ${m}:${String(s).padStart(2,'0')}`;
     if(Date.now()>=endTime){stopSession(true);}
   }, 250);
@@ -68,7 +101,7 @@ function stopSession(autosave=true){
 
 
 startBtn.addEventListener('click',startSession);
-stopBtn.addEventListener('click',()=>stopSession(false));
+stopBtn.addEventListener('click',()=>stopSession());
 // Use 'keyup' so the caret/selection has been updated by the browser
 // before we read `capture.selectionStart`. Listening on 'keydown' reads
 // the position too early (before the default action), causing the
@@ -122,11 +155,8 @@ capture.addEventListener('keydown',(e)=>{
       e.preventDefault();
       let words = currentLine.split(' ');
       let lastWord = words[words.length - 1];
-      console.log('Auto commit: lastWord=', lastWord);
-      console.log('Auto commit: currentLine(before)=', currentLine);
       let lastIndex = currentLine.lastIndexOf(lastWord);
       currentLine = currentLine.substring(0, lastIndex);
-      console.log('Auto commit: currentLine(after)=', currentLine);
       bufferBefore += currentLine + ' \n';
       currentLine = lastWord + ' ';
       capture.value = lastWord + ' ';
@@ -207,7 +237,7 @@ function renderLines(cursorPos = currentLine.length) {
 // Save: create a small JSON "locked" file that contains unlock_date and base64 content
 function saveLockedFile(){
   const unlock = unlockDateInput.value;
-  if(!unlock){
+  if(unlockDate && !unlock){
     alert('Please set an unlock date before saving.');
     return;
   }
@@ -217,23 +247,49 @@ function saveLockedFile(){
     .replace(/\n+$/, '');
   full += '\n';
 
-  const payload = {
-    version: 1,
-    title: title.value || 'Untitled',
-    created: new Date().toISOString(),
-    unlock_date: btoa(unescape(encodeURIComponent(unlock))),
-    content_b64: btoa(unescape(encodeURIComponent(full)))
-  };
+  let blob;
+  let name;
+  if (!unlockDate) {
+    const payload = {
+      title: title.value || 'Untitled',
+      created: new Date().toISOString().substring(0,10),
+      duration: timeSess || '0:00',
+      content: full
+    };
+    const safeTitle = payload.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_|_$/g, '') || 'untitled';
+    const markdown = `---
+Title: ${payload.title}
+Created: ${payload.created}
+Duration: ${payload.duration}
+---
+${payload.content}`;
 
-  const safeTitle = payload.title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_|_$/g, '');
+    blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+    name = `${safeTitle}.md`;
+  } else {
+    const payload = {
+      version: 1,
+      title: title.value || 'Untitled',
+      created: new Date().toISOString().substring(0,10),
+      unlock_date: btoa(unescape(encodeURIComponent(unlock))),
+      content_b64: btoa(unescape(encodeURIComponent(full)))
+    };
 
-  const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-  const name = `${safeTitle}_${unlock.replace(/[:.]/g,'-')}.blind`;
+    const safeTitle = payload.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_')
+      .replace(/^_|_$/g, '');
+
+    blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    name = `${safeTitle}_${unlock.replace(/[:.]/g, '-')}.blind`;
+  }
+
+  timeSess = '';
+
   const url = URL.createObjectURL(blob);
-
   // Safari-safe method: create a temporary visible link and require user click
   const link = document.createElement('a');
   link.href = url;
@@ -243,7 +299,7 @@ function saveLockedFile(){
   link.click();
 }
 
-saveBtn.addEventListener('click',saveLockedFile);
+saveLockBtn.addEventListener('click',saveLockedFile);
 
 // Unlock: read a .blind file/folder, check unlock date, and if passed, decode and offer download
 const unlockBtn = document.getElementById('unlockBtn');

@@ -14,32 +14,45 @@
       <h1>Blinds</h1>
       <div class="status" id="status">Not started</div>
 
-      <input type="checkbox" id="controls-toggle" class="controls-checkbox">
-      <label for="controls-toggle" class="controls-btn">☰ Controls</label>
-      <ul class="controls">
-
-        <li class="controls-item"><label>Title</label>
-        <textarea id="title"></textarea></li>
-
-        <li class="controls-item"><label>Unlock date</label>
-        <input id="unlockDate" type="date" style="width:84px"/></li>
-
-        <li class="controls-item"><label>Visible lines</label>
-        <select id="visibleLines" style="width:84px">
-          <option>3</option>
-          <option selected>5</option>
-          <option>7</option>
-          <option>9</option>
-        </select></li>
-
-        <li class="controls-item"><label>Duration (min)</label>
-        <input id="duration" type="number" min="1" value="15" style="width:76px" /></li>
-
+      <div class="buttons">
         <button id="startBtn" class="btn">Start</button>
         <button id="stopBtn" class="btn ghost" style="display:none">Stop</button>
-        <button id="saveBtn" class="btn">Save blind file</button>
-        <button id="unlockBtn" class="btn">Unlock file/folder</button>
-          <input
+
+        <button id="saveLockBtn" class="btn">Save</button>
+
+        <input type="checkbox" id="controls-toggle" class="controls-checkbox">
+        <label for="controls-toggle" class="controls-btn">☰</label>
+      </div>
+
+      
+    </header>
+    
+    <ul class="controls" id ="controls">
+
+      <li class="controls-item"><label>Title</label>
+      <textarea id="title"></textarea></li>
+
+      <li class="controls-item"><label>Duration (min)</label>
+      <input id="duration" type="number" min="1" value="15" style="width:76px" /></li>
+
+      <li class="controls-item"><label>Visible lines</label>
+      <select id="visibleLines" style="width:84px">
+        <option>3</option>
+        <option selected>5</option>
+        <option>7</option>
+        <option>9</option>
+      </select></li>
+
+      <li class="controls-item"><label>Date lock</label>
+      <input id="dateLock" type="checkbox"/></li>
+    </ul>
+
+    <ul id="locker" class="locker">
+      <li class="locker-item"><label>Unlock date</label>
+      <input id="unlockDate" type="date" style="width:84px"/></li>
+
+      <button id="unlockBtn" class="btn">Unlock file/folder</button>
+        <input
         id="fileInput"
         type="file"
         accept=".blind,application/json"
@@ -47,8 +60,9 @@
         multiple
         style="display:none"
       />
-      </ul>
-    </header>
+    </ul>
+    
+   
     <main class="stage">
       <div class="page" id="page">
         <div class="lines" id="lines"></div>
