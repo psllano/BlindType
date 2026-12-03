@@ -247,6 +247,8 @@ function saveLockedFile(){
     .replace(/\n+$/, '');
   full += '\n';
 
+  const wcount = full.trim().split(/\s+/).length;
+
   let blob;
   let name;
   if (!unlockDate) {
@@ -254,6 +256,7 @@ function saveLockedFile(){
       title: title.value || 'Untitled',
       created: new Date().toISOString().substring(0,10),
       duration: timeSess || '0:00',
+      word_count: wcount,
       content: full
     };
     const safeTitle = payload.title
@@ -263,6 +266,7 @@ function saveLockedFile(){
     const markdown = `---
 Created: ${payload.created}
 Duration: ${payload.duration}
+Words: ${payload.word_count}
 Abstract: ${payload.title}
 Tags:
 Idea:
