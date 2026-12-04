@@ -157,7 +157,7 @@ capture.addEventListener('keydown',(e)=>{
       let lastWord = words[words.length - 1];
       let lastIndex = currentLine.lastIndexOf(lastWord);
       currentLine = currentLine.substring(0, lastIndex);
-      bufferBefore += currentLine + ' \n';
+      bufferBefore += currentLine + '\n';
       currentLine = lastWord + ' ';
       capture.value = lastWord + ' ';
       renderLines();
